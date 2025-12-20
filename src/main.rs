@@ -4,6 +4,7 @@ use eframe::egui::{self, Color32, Image};
 use mimalloc::MiMalloc;
 
 mod loader;
+mod manifest;
 
 #[global_allocator]
 static GLOBAL: MiMalloc = MiMalloc;
