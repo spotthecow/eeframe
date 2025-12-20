@@ -1,9 +1,9 @@
 use serde::Deserialize;
 
-#[derive(Deserialize, Debug, PartialEq)]
-struct Manifest {
-    nonce: u64,
-    objects: Vec<String>,
+#[derive(Deserialize, Debug, PartialEq, Default)]
+pub struct Manifest {
+    pub version: u64,
+    pub objects: Vec<String>,
 }
 
 #[cfg(test)]
@@ -25,7 +25,7 @@ mod tests {
         assert_eq!(
             manifest,
             Manifest {
-                nonce: 0,
+                version: 0,
                 objects: vec![
                     String::from("img/first.png"),
                     String::from("img/second.png")
