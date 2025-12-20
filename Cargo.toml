@@ -5,3 +5,6 @@ edition = "2024"
 
 [dependencies]
 eframe = { version = "0.33.3", default-features = false, features = ["glow", "wayland", "default_fonts"] }
+egui_extras = { version = "0.33.3", default-features = false, features = ["image"] }
+image = { version = "0.25.9", default-features = false , features = ["jpeg", "avif-native"]}
+mimalloc = "0.1.48"
