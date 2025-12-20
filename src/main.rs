@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use eframe::egui;
+use eframe::egui::{self, Color32, Image};
 use mimalloc::MiMalloc;
 
 mod loader;
@@ -39,7 +39,11 @@ fn main() {
 struct EEFrame {}
 
 impl EEFrame {
-    fn new(_cc: &eframe::CreationContext<'_>) -> Self {
+    fn new(cc: &eframe::CreationContext<'_>) -> Self {
+        cc.egui_ctx.set_visuals(egui::Visuals {
+            panel_fill: Color32::BLACK,
+            ..Default::default()
+        });
         Self::default()
     }
 }
@@ -47,7 +51,9 @@ impl EEFrame {
 impl eframe::App for EEFrame {
     fn update(&mut self, ctx: &eframe::egui::Context, _frame: &mut eframe::Frame) {
         egui::CentralPanel::default().show(ctx, |ui| {
-            ui.centered_and_justified(|ui| ui.image("s3://img/knight.png"));
+            ui.centered_and_justified(|ui| {
+                ui.add(Image::new("s3://img/knight.png").show_loading_spinner(false))
+            });
         });
     }
 }
