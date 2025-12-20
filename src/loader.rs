@@ -9,6 +9,8 @@ use once_cell::sync::Lazy;
 use std::{mem::size_of, sync::Arc, task::Poll, thread};
 use tokio::runtime::{Builder, Runtime};
 
+use crate::manifest::Manifest;
+
 static TOKIO: Lazy<Runtime> = Lazy::new(|| {
     Builder::new_current_thread()
         .enable_all()
@@ -69,6 +71,11 @@ impl S3Loader {
             bucket: bucket.into(),
             fetcher,
         }
+    }
+
+    pub fn fetch_manifest(&self) -> Result<Manifest, String> {
+        let bytes = self.fetcher.fetch_object(&self.bucket, "manifest.json")?;
+        serde_json::from_slice(&bytes).map_err(|err| format!("serde_json error: {err}"))
     }
 
     fn resolve_key(&self, uri: &str) -> Result<String, LoadError> {
