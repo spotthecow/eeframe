@@ -1,19 +1,14 @@
 use std::{
-    ops::Index,
     sync::Arc,
     time::{Duration, Instant},
 };
 
 use eframe::egui::{self, Color32, Image};
-use mimalloc::MiMalloc;
 
 use crate::manifest::Manifest;
 
 mod loader;
 mod manifest;
-
-#[global_allocator]
-static GLOBAL: MiMalloc = MiMalloc;
 
 fn main() {
     dotenvy::dotenv()
@@ -42,7 +37,7 @@ struct EEFrame {
     manifest: Option<Manifest>,
     idx: usize,
     last_image_load: Option<Instant>,
-    last_manifest_load: Option<Instant>,
+    _last_manifest_load: Option<Instant>,
 }
 
 impl EEFrame {
@@ -76,7 +71,7 @@ impl EEFrame {
             manifest: Some(manifest),
             idx: 0,
             last_image_load: Some(Instant::now()),
-            last_manifest_load: None,
+            _last_manifest_load: None,
         }
     }
 }
