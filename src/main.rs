@@ -11,6 +11,8 @@ use crate::manifest::Manifest;
 mod loader;
 mod manifest;
 
+const SHOW_DURATION_SECS: u64 = 60;
+
 fn main() {
     env_logger::init();
 
@@ -50,7 +52,8 @@ impl EEFrame {
 
         let config = loader::runtime().block_on(aws_config::load_from_env());
         let client = aws_sdk_s3::Client::new(&config);
-        let s3_loader = loader::S3Loader::new("spot-frame-photos", client);
+        let s3_loader =
+            loader::S3Loader::new("spot-frame-photos", client, dirs::cache_dir().unwrap());
         let manifest = s3_loader
             .fetch_manifest()
             .expect("failed to fetch initial manifest");
@@ -69,8 +72,9 @@ impl eframe::App for EEFrame {
     fn update(&mut self, ctx: &eframe::egui::Context, _frame: &mut eframe::Frame) {
         ctx.request_repaint_after_secs(1.0);
 
-        if self.last_image_load.elapsed() >= Duration::from_secs(30) {
+        if self.last_image_load.elapsed() >= Duration::from_secs(SHOW_DURATION_SECS) {
             self.last_image_load = Instant::now();
+            ctx.forget_image(&format!("s3://img/{}", &self.manifest.objects[self.idx]));
             self.idx = (self.idx + 1) % self.manifest.objects.len();
         }
 
